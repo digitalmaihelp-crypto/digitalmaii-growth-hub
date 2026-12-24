@@ -11,4 +11,47 @@
 </section><h2>Publishing Calendar</h2><div class="grid"><div>MON<br><b>15</b></div><div>TUE<br><b>16</b></div><div>WED<br><b>17</b></div><div>THU<br><b>18</b></div><div>FRI<br><b>19</b></div><div>SAT<br><b>20</b></div><div>SUN<br><b>21</b></div></div><p class="muted">Add demo drafts from Content Studio. Real scheduling will be added later.</p></section>
 <section id="accounts" class="hidden"><div class="grid"><div class="card"><h3>YouTube</h3><span class="muted">Not connected</span></div><div class="card"><h3>Facebook</h3><span class="muted">Not connected</span></div><div class="card"><h3>Instagram</h3><span class="muted">Not connected</span></div><div class="card"><h3>LinkedIn</h3><span class="muted">Not connected</span></div></div><div class="notice">OAuth connections and direct publishing require platform developer apps and secure backend credentials.</div></section>
 <section id="analytics" class="hidden"><div class="grid"><div class="card">Views<div class="num">48,290</div></div><div class="card">New followers<div class="num">+842</div></div><div class="card">Top content<div class="num">Shorts</div></div><div class="card">Suggested cadence<div class="num">4 / week</div></div></div><div class="card"><h3>Organic growth checklist</h3><p>✓ Strong hook in first 2 seconds</p><p>✓ Clear title and caption</p><p>✓ Consistent publishing</p><p>✓ Invite specific comments</p><p>✓ Track retention, shares and saves</p></div></section></main>
-<script>function page(p){['home','studio','calendar','accounts','analytics'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==p));document.getElementById('heading').textContent={home:'Good day, creator 👋',studio:'Create content that connects ✦',calendar:'Your publishing plan ▦',accounts:'Your social channels ◎',analytics:'Grow with insights ↗'}[p]}function draft(){let t=document.getElementById('topic').value||'our latest creative project';document.getElementById('caption').value='✨ '+t+'\n\nEvery story starts with a feeling. Watch, share your thoughts, and tell us what this means to you.\n\nFollow for more updates ❤️\n#Digitalmaii #CreatorGrowth #ContentStrategy'}function save(){if(!document.getElementById('caption').value.trim()){alert('Write or generate a caption first');return}document.getElementById('count').textContent=+document.getElementById('count').textContent+1;alert('Demo draft counted. Permanent storage is not enabled in this prototype.')}</script></body></html>
+<script>function page(p){['home','studio','calendar','accounts','analytics'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==p));document.getElementById('heading').textContent={home:'Good day, creator 👋',studio:'Create content that connects ✦',calendar:'Your publishing plan ▦',accounts:'Your social channels ◎',analytics:'Grow with insights ↗'}[p]}function draft(){let t=document.getElementById('topic').value||'our latest creative project';document.getElementById('caption').value='✨ '+t+'\n\nEvery story starts with a feeling. Watch, share your thoughts, and tell us what this means to you.\n\nFollow for more updates ❤️\n#Digitalmaii #CreatorGrowth #ContentStrategy'}function save(){if(!document.getElementById('caption').value.trim()){alert('Write or generate a caption first');return}document.getElementById('count').textContent=+document.getElementById('count').textContent+1;alert('Demo draft counted. Permanent storage is not enabled in this prototype.')}</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+async function loadProducts() {
+    const container = document.getElementById("products-list");
+
+    const { data, error } = await supabaseClient
+        .from("products")
+        .select("name, price");
+
+    if (error) {
+        container.textContent = "Unable to load products.";
+        console.error(error);
+        return;
+    }
+
+    container.innerHTML = "";
+
+    data.forEach(product => {
+        const card = document.createElement("div");
+        const name = document.createElement("h3");
+        const price = document.createElement("p");
+
+        name.textContent = product.name;
+        price.textContent = "₹" + product.price;
+
+        card.appendChild(name);
+        card.appendChild(price);
+        container.appendChild(card);
+    });
+}
+
+loadProducts();
+</script>
+</body></html>
